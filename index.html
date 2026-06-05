@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <span class="app-title">Dashboard</span>
+    <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+  </header>
+
+  <main class="dashboard-grid">
+
+    <!-- Widget 1: Greeting -->
+    <section class="widget" id="widget-greeting">
+      <div id="greeting-clock"></div>
+      <div id="greeting-date"></div>
+      <div id="greeting-text"></div>
+      <div class="greeting-name-row">
+        <span id="greeting-name-display"></span>
+        <button id="greeting-edit-btn" aria-label="Edit name">✏️</button>
+      </div>
+      <form id="greeting-name-form" hidden>
+        <input id="greeting-name-input" type="text" maxlength="40"
+               placeholder="Enter your name" autocomplete="off" />
+        <button type="submit">Save</button>
+        <button type="button" id="greeting-name-cancel">Cancel</button>
+      </form>
+    </section>
+
+    <!-- Widget 2: Focus Timer -->
+    <section class="widget" id="widget-timer">
+      <h2 class="widget-title">Focus Timer</h2>
+      <div id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start">Start</button>
+        <button id="timer-stop">Stop</button>
+        <button id="timer-reset">Reset</button>
+      </div>
+      <form id="timer-duration-form">
+        <label for="timer-duration-input">Duration (min)</label>
+        <input id="timer-duration-input" type="number" min="1" max="99"
+               placeholder="25" />
+        <button type="submit">Set</button>
+      </form>
+    </section>
+
+    <!-- Widget 3: To-Do List -->
+    <section class="widget" id="widget-todo">
+      <h2 class="widget-title">To-Do</h2>
+      <form id="todo-add-form">
+        <input id="todo-input" type="text" placeholder="Add a task…"
+               autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="todo-list"></ul>
+      <p id="todo-placeholder" hidden>No tasks yet — add one above.</p>
+    </section>
+
+    <!-- Widget 4: Quick Links -->
+    <section class="widget" id="widget-links">
+      <h2 class="widget-title">Quick Links</h2>
+      <div id="links-container"></div>
+      <form id="links-add-form">
+        <input id="links-label-input" type="text" placeholder="Label"
+               autocomplete="off" />
+        <input id="links-url-input" type="url" placeholder="https://…"
+               autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Storage unavailability warning (hidden by default) -->
+  <div id="storage-warning" hidden role="alert">
+    LocalStorage unavailable — changes will not persist.
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
